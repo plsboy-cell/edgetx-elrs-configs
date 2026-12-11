@@ -4,6 +4,8 @@ Practical checklists and snippets for setting up EdgeTX radios with ExpressLRS r
 
 This is not a firmware repository. It is a set of field notes we use when preparing a radio: binding, first-run settings, link-quality alarms, range checks and the Betaflight side of a CRSF link.
 
+**Web version:** [plsboy-cell.github.io/edgetx-elrs-configs](https://plsboy-cell.github.io/edgetx-elrs-configs/)
+
 ## What is inside
 
 | Path | Purpose |
