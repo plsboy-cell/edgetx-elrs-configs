@@ -1,0 +1,19 @@
+# EdgeTX + ELRS receiver: Betaflight CLI snippet
+# Enable Serial RX on the correct UART in the Ports tab first.
+# Replace the UART/wiring details for your board before pasting.
+
+feature RX_SERIAL
+set serialrx_provider = CRSF
+set serialrx_inverted = OFF
+map AETR1234
+save
+
+# After reboot:
+# 1. Open the Receiver tab and confirm all channels move.
+# 2. Configure failsafe and test with the props off.
+# 3. Confirm LQ / RSSI telemetry on the radio.
+#
+# Notes:
+# - This snippet does not configure a UART. Ports are board-specific.
+# - Some boards use a built-in inverter; check your wiring guide.
+# - Always verify the channel map for your model.
