@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELRS LQ and RSSI Telemetry Checklist | HelloRadioSky Field Notes</title>
+<meta name="description" content="Add LQ and RSSI telemetry to an EdgeTX radio, set useful alarms and understand what the numbers mean.">
+<link rel="canonical" href="https://plsboy-cell.github.io/edgetx-elrs-configs/lq-telemetry.html">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./index.html">HelloRadioSky Field Notes</a>
+    <nav class="top">
+      <a href="./binding.html">Binding</a>
+      <a href="./first-setup.html">First setup</a>
+      <a href="./lq-telemetry.html">LQ telemetry</a>
+      <a href="./range-check.html">Range check</a>
+      <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>LQ and RSSI telemetry checklist</h1>
+  <p class="lead">Link Quality is the number to watch. RSSI alone can look healthy while the link is losing packets.</p>
+
+  <h2>Add the sensors</h2>
+  <ul class="check">
+    <li>Power the radio and receiver and confirm the link.</li>
+    <li>Open the telemetry page and run <strong>Discover sensors</strong>.</li>
+    <li>Confirm <code>LQ</code>, or <code>1RSS</code> / <code>2RSS</code> on some builds, and <code>RSSI</code> appear.</li>
+    <li>Add the values to a telemetry screen you can reach in flight.</li>
+  </ul>
+
+  <h2>Set alarms</h2>
+  <p>These are starting points, not universal limits:</p>
+  <ul class="check">
+    <li>LQ warning around <strong>70</strong>.</li>
+    <li>LQ critical around <strong>50</strong>.</li>
+    <li>RSSI warning based on your own range test. Do not copy a number from another aircraft.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Make it audible:</strong> use voice or haptic alerts if you fly with goggles. A silent alarm on a screen you cannot see is not an alarm.
+  </div>
+
+  <h2>Read the numbers</h2>
+  <ul class="check">
+    <li>LQ near 100 on the bench is normal.</li>
+    <li>A fast drop within a few metres usually means an antenna problem, not a power problem.</li>
+    <li>Check antennas before raising transmit power.</li>
+  </ul>
+
+  <div class="cta">
+    <h2>Related guides</h2>
+    <p><a href="https://radioskyrc.com/blogs/news/elrs-2-4ghz-vs-900mhz-dual-band">ELRS 2.4GHz vs 900MHz: what dual-band really means</a></p>
+    <p><a href="https://radioskyrc.com/blogs/news/how-to-bind-elrs-receiver-edgetx">How to bind an ELRS receiver to an EdgeTX radio</a></p>
+    <p>Next: <a href="./range-check.html">Range check and antenna placement</a></p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 HelloRadioSky. <a href="https://radioskyrc.com">radioskyrc.com</a> · <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

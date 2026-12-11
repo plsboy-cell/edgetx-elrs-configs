@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELRS Range Check and Antenna Placement | HelloRadioSky Field Notes</title>
+<meta name="description" content="A short field routine for checking ExpressLRS range: bench check, antenna placement, polarisation and what to do when LQ drops.">
+<link rel="canonical" href="https://plsboy-cell.github.io/edgetx-elrs-configs/range-check.html">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./index.html">HelloRadioSky Field Notes</a>
+    <nav class="top">
+      <a href="./binding.html">Binding</a>
+      <a href="./first-setup.html">First setup</a>
+      <a href="./lq-telemetry.html">LQ telemetry</a>
+      <a href="./range-check.html">Range check</a>
+      <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Range check and antenna placement</h1>
+  <p class="lead">A short field routine for a new build, or after changing antennas.</p>
+
+  <h2>Before the field</h2>
+  <ul class="check">
+    <li>Inspect both antennas for cracks, bent elements or a loose connector.</li>
+    <li>Confirm the receiver antenna is not touching carbon fibre, battery leads or the frame.</li>
+    <li>Check that the transmitter antenna is the correct band for the selected RF mode.</li>
+    <li>Confirm the legal power limit for your region.</li>
+  </ul>
+
+  <h2>Bench check</h2>
+  <ul class="check">
+    <li>Power the radio and aircraft with the props off.</li>
+    <li>Confirm LQ near 100 at one metre.</li>
+    <li>Walk 10 to 20 metres away and watch LQ. It should fall gradually, not collapse.</li>
+    <li>If LQ drops sharply, stop and check the antenna before flying.</li>
+  </ul>
+
+  <h2>Antenna placement</h2>
+  <ul class="check">
+    <li>Keep the active element clear of the props and of large metal or carbon parts.</li>
+    <li>Match polarisation: a vertical transmitter antenna and a vertical receiver antenna work together.</li>
+    <li>On long-range builds, two receiver antennas at different angles often help more than extra transmit power.</li>
+    <li>Do not coil or fold an antenna to make it fit; that changes its tuning.</li>
+  </ul>
+
+  <h2>In the air</h2>
+  <ul class="check">
+    <li>Start with a conservative flight and watch LQ at the edges of your usual area.</li>
+    <li>Treat a sudden LQ drop as a reason to return, not a reason to climb higher.</li>
+    <li>After landing, check that the antennas are still where you placed them.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Power is not a substitute for placement.</strong> If the link is bad at short range, more transmit power will not fix a damaged or badly placed antenna.
+  </div>
+
+  <div class="cta">
+    <h2>Related guide</h2>
+    <p><a href="https://radioskyrc.com/blogs/news/elrs-2-4ghz-vs-900mhz-dual-band">ELRS 2.4GHz vs 900MHz: what dual-band really means</a></p>
+    <p>Next: <a href="./lq-telemetry.html">LQ telemetry checklist</a> · <a href="./binding.html">Binding checklist</a></p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 HelloRadioSky. <a href="https://radioskyrc.com">radioskyrc.com</a> · <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

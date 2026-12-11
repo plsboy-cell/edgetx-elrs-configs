@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeTX First Setup: 12 Settings Checklist | HelloRadioSky Field Notes</title>
+<meta name="description" content="Twelve EdgeTX settings to change before the first flight: calibration, battery range, ADC filter, RF mode, telemetry, failsafe and backup.">
+<link rel="canonical" href="https://plsboy-cell.github.io/edgetx-elrs-configs/first-setup.html">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./index.html">HelloRadioSky Field Notes</a>
+    <nav class="top">
+      <a href="./binding.html">Binding</a>
+      <a href="./first-setup.html">First setup</a>
+      <a href="./lq-telemetry.html">LQ telemetry</a>
+      <a href="./range-check.html">Range check</a>
+      <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>EdgeTX first setup: 12 settings</h1>
+  <p class="lead">Change these before the first flight. Menu names are from EdgeTX 2.9 and 2.10; your radio may differ slightly.</p>
+
+  <ul class="check">
+    <li><strong>1. Date and time.</strong> Set the clock so logs and telemetry timestamps are usable.</li>
+    <li><strong>2. Stick and slider calibration.</strong> Centre the sticks, move to the corners, move sliders through their range. Check full travel in the channel monitor.</li>
+    <li><strong>3. Battery range.</strong> For a 2S Li-ion pack, start with 6.0 V minimum and 8.4 V maximum, low warning around 6.8 V. Verify the reading with a multimeter.</li>
+    <li><strong>4. ADC filter.</strong> Turn it off for Betaflight multirotors; let the flight controller handle filtering.</li>
+    <li><strong>5. Model name.</strong> Create a new model and name it after the aircraft, not “Model 2”.</li>
+    <li><strong>6. Internal RF.</strong> Set CRSF/ELRS and choose a packet rate: 250 Hz default, 500 or 1000 Hz for racing, 50 or 100 Hz for long range.</li>
+    <li><strong>7. Telemetry ratio and sensors.</strong> Start around 1:64, run Discover Sensors, confirm LQ, RSSI and battery voltage.</li>
+    <li><strong>8. Failsafe.</strong> Set a custom failsafe with throttle low, or Hold if the flight controller handles it. Test with props off.</li>
+    <li><strong>9. Switch and throttle warnings.</strong> Enable warnings for arm, flight mode and throttle.</li>
+    <li><strong>10. Timer and throttle cut.</strong> Add a countdown timer and a dedicated throttle cut switch.</li>
+    <li><strong>11. Backlight, haptic, inactivity alarm.</strong> Make the screen readable outdoors and stop the radio draining in a bag.</li>
+    <li><strong>12. Backup.</strong> Copy the model files to the SD card and to your computer.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Model Match:</strong> if your radio and receiver support ELRS Model Match, enable it. It ties a receiver to one model slot and prevents flying with the wrong model selected.
+  </div>
+
+  <h2>Why these first</h2>
+  <p>Most “my radio feels wrong” problems are calibration, channel order or a filter setting, not a hardware fault. Fix those before you tune rates or expo. A backup takes a minute and saves a whole setup if the SD card fails.</p>
+
+  <div class="cta">
+    <h2>Full walkthrough</h2>
+    <p>The detailed version, with screenshots and explanations, is in <a href="https://radioskyrc.com/blogs/news/edgetx-first-setup-12-settings">EdgeTX first setup: 12 settings to change before you fly</a>.</p>
+    <p>Next: <a href="./lq-telemetry.html">LQ telemetry checklist</a> · <a href="./range-check.html">Range check</a></p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 HelloRadioSky. <a href="https://radioskyrc.com">radioskyrc.com</a> · <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

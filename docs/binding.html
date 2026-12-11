@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELRS Receiver Binding Checklist | HelloRadioSky Field Notes</title>
+<meta name="description" content="Step-by-step ExpressLRS binding checklist: binding phrase, Bind command, Betaflight CRSF setup and troubleshooting.">
+<link rel="canonical" href="https://plsboy-cell.github.io/edgetx-elrs-configs/binding.html">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./index.html">HelloRadioSky Field Notes</a>
+    <nav class="top">
+      <a href="./binding.html">Binding</a>
+      <a href="./first-setup.html">First setup</a>
+      <a href="./lq-telemetry.html">LQ telemetry</a>
+      <a href="./range-check.html">Range check</a>
+      <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>ELRS receiver binding checklist</h1>
+  <p class="lead">Use this when a receiver has never been bound, or after changing firmware on either side.</p>
+
+  <h2>Before you start</h2>
+  <ul class="check">
+    <li>EdgeTX radio with internal or external ExpressLRS</li>
+    <li>ELRS receiver wired to a flight controller, or on a test power source</li>
+    <li>Charged radio battery</li>
+    <li>Betaflight or another configurator if you want to verify channels</li>
+  </ul>
+
+  <h2>Method 1: binding phrase (recommended)</h2>
+  <ul class="check">
+    <li>Power the receiver and connect to its Wi-Fi access point, usually named <code>ExpressLRS RX</code>.</li>
+    <li>Open the web interface and enter a binding phrase.</li>
+    <li>Save and reboot the receiver.</li>
+    <li>On the radio, open <strong>Tools → ExpressLRS</strong> and enter the same phrase.</li>
+    <li>Power-cycle both. The receiver LED should go solid when the link is up.</li>
+    <li>Check LQ and RSSI on the radio telemetry page.</li>
+  </ul>
+  <p>Every receiver set to the same phrase will connect to the radio. Treat the phrase like a password you can remember.</p>
+
+  <h2>Method 2: Bind command</h2>
+  <ul class="check">
+    <li>Put the receiver into bind mode. On most receivers, power-cycle it three times, about one second on and one second off, until it blinks rapidly.</li>
+    <li>On the radio, open <strong>Tools → ExpressLRS</strong> and select the correct internal or external module.</li>
+    <li>Choose <strong>Bind</strong> and confirm.</li>
+    <li>Wait for the receiver LED to go solid.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Version rule:</strong> both sides must run the same ExpressLRS major version. A 3.x transmitter will not bind to a 2.x receiver.
+  </div>
+
+  <h2>Betaflight side</h2>
+  <ul class="check">
+    <li><strong>Ports:</strong> enable <strong>Serial RX</strong> on the UART the receiver uses.</li>
+    <li><strong>Configuration → Receiver:</strong> set the receiver mode to <strong>Serial (CRSF)</strong>.</li>
+    <li>Set the channel map to <strong>AETR</strong> unless your build expects a different order.</li>
+    <li>Power-cycle and confirm every channel moves smoothly in the Receiver tab.</li>
+    <li>Configure failsafe and test it with the props off.</li>
+  </ul>
+
+  <h2>Troubleshooting</h2>
+  <table>
+    <thead><tr><th>Symptom</th><th>Check</th></tr></thead>
+    <tbody>
+      <tr><td>LED keeps blinking after Bind</td><td>ELRS versions differ, or Bind was sent on the wrong module</td></tr>
+      <tr><td>LED solid, no stick movement</td><td>Serial RX not enabled, wrong UART, or wrong receiver protocol</td></tr>
+      <tr><td>Channels in the wrong order</td><td>Channel map mismatch</td></tr>
+      <tr><td>Works on the bench, fails at range</td><td>Antenna damage or placement, power limits, packet rate</td></tr>
+      <tr><td>Receiver will not enter bind mode</td><td>Power-cycle timing; use the binding phrase method instead</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cta">
+    <h2>Full walkthrough</h2>
+    <p>The detailed version, with screenshots and the reasoning behind each step, is in <a href="https://radioskyrc.com/blogs/news/how-to-bind-elrs-receiver-edgetx">How to bind an ELRS receiver to an EdgeTX radio</a>.</p>
+    <p>Next: <a href="./first-setup.html">EdgeTX first setup checklist</a> · <a href="./lq-telemetry.html">LQ telemetry checklist</a></p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 HelloRadioSky. <a href="https://radioskyrc.com">radioskyrc.com</a> · <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

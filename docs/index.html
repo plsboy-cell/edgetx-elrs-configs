@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeTX + ExpressLRS Field Notes | HelloRadioSky</title>
+<meta name="description" content="Free checklists for binding an ExpressLRS receiver, setting up EdgeTX, configuring LQ telemetry and running a range check.">
+<link rel="canonical" href="https://plsboy-cell.github.io/edgetx-elrs-configs/">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./index.html">HelloRadioSky Field Notes</a>
+    <nav class="top">
+      <a href="./binding.html">Binding</a>
+      <a href="./first-setup.html">First setup</a>
+      <a href="./lq-telemetry.html">LQ telemetry</a>
+      <a href="./range-check.html">Range check</a>
+      <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>EdgeTX + ExpressLRS field notes</h1>
+  <p class="lead">Short, practical checklists for getting a radio and receiver ready: binding, first-run settings, link-quality alarms and a range check. No account, no download, no firmware files.</p>
+
+  <div class="grid">
+    <a class="card" href="./binding.html">
+      <strong>Bind an ELRS receiver</strong>
+      <span>Binding phrase or Bind command, then verify the link and channels.</span>
+    </a>
+    <a class="card" href="./first-setup.html">
+      <strong>EdgeTX first setup</strong>
+      <span>Twelve settings to change before the first flight.</span>
+    </a>
+    <a class="card" href="./lq-telemetry.html">
+      <strong>LQ and RSSI telemetry</strong>
+      <span>Add the sensors and set alarms you can actually hear.</span>
+    </a>
+    <a class="card" href="./range-check.html">
+      <strong>Range check</strong>
+      <span>Bench and field checks, plus antenna placement notes.</span>
+    </a>
+  </div>
+
+  <h2>Start here</h2>
+  <p>If the receiver has never been bound, do the binding checklist first. If it is already bound but the radio is new, run the first-setup list. Do not fly before the link and failsafe have been tested with the props off.</p>
+
+  <div class="callout">
+    <strong>Version rule:</strong> the transmitter and receiver must run the same ExpressLRS major version. A 3.x radio will not bind to a 2.x receiver, no matter how many times you press Bind.
+  </div>
+
+  <h2>Detailed guides</h2>
+  <p>These checklists are the short version. The full walkthroughs, with screenshots and explanations, are on our site:</p>
+  <ul>
+    <li><a href="https://radioskyrc.com/blogs/news/how-to-bind-elrs-receiver-edgetx">How to bind an ELRS receiver to an EdgeTX radio</a></li>
+    <li><a href="https://radioskyrc.com/blogs/news/edgetx-first-setup-12-settings">EdgeTX first setup: 12 settings to change before you fly</a></li>
+    <li><a href="https://radioskyrc.com/blogs/news/elrs-2-4ghz-vs-900mhz-dual-band">ELRS 2.4GHz vs 900MHz: what dual-band really means</a></li>
+  </ul>
+
+  <div class="cta">
+    <h2>About these notes</h2>
+    <p>Maintained by <a href="https://radioskyrc.com">HelloRadioSky</a>. The source files and Markdown versions live in the <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">GitHub repository</a>. If a step differs on your hardware, open an issue with your radio model, EdgeTX version and ELRS version.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 HelloRadioSky. Field notes are provided as-is; always check your own manual and local RF regulations.</p>
+  </div>
+</footer>
+</body>
+</html>
