@@ -1,0 +1,129 @@
+<p>A new EdgeTX radio will fly a model out of the box, but the default setup is generic. A few minutes in the menus makes the radio safer, easier to read in the field and less likely to catch you out on the first flight.</p>
+
+<p>This is the checklist we use before a radio goes into a bag: twelve settings, in the order they should be done. It applies to the HelloRadioSky V12, V14 and V16 and to other EdgeTX radios with minor menu differences.</p>
+
+<h2>1. Set the date and time</h2>
+
+<p>Start with the clock. Log files, telemetry recordings and model timestamps all use it, and a wrong date makes troubleshooting harder later. Set the correct local time and date in the radio's general settings before you create any models.</p>
+
+<h2>2. Calibrate the sticks and sliders</h2>
+
+<p>Open the hardware calibration page and follow the prompts: centre the sticks, move them to the corners, then move any sliders or pots through their full range. Do not skip this because the radio “feels fine” — calibration sets the centre point and endpoints that every model inherits.</p>
+
+<p>After calibration, check the channel monitor. Each stick should reach its full range smoothly and return to centre without drift. If a channel is offset or noisy, re-calibrate before going further.</p>
+
+<h2>3. Set the battery range and low-voltage warning</h2>
+
+<p>Tell the radio what battery it is running. For a 2S Li-ion pack such as two 18650 or 21700 cells, a sensible starting range is 6.0 V minimum to 8.4 V maximum, with a low warning around 6.8 V. Adjust the warning to your cells and how hard you fly; the goal is to land before the pack is flat, not to squeeze out the last minute.</p>
+
+<p>Check the voltage reading against a multimeter once. If the radio reads high or low, use the battery calibration setting to correct it.</p>
+
+<h2>4. Turn off the ADC filter for quadcopters</h2>
+
+<p>EdgeTX applies an ADC filter to smooth stick inputs by default. For Betaflight and most flight controllers, that smoothing is redundant and adds a small delay. Turn the ADC filter off for multirotor models and let the flight controller handle filtering. Keep it on only if you have a specific reason and have tested the feel.</p>
+
+<h2>5. Create the model and name it clearly</h2>
+
+<p>Create a new model rather than editing the default. Use a name you will recognise in the model list — aircraft type plus a short identifier, not “Model 2”. A clear name matters when you have several quads and one radio.</p>
+
+<p>Set the model image if you use them. A picture is faster to recognise than text when you are at the field with gloves on.</p>
+
+<h2>6. Set the internal RF to CRSF and choose a packet rate</h2>
+
+<p>For an internal ELRS module, select the internal RF protocol as CRSF/ELRS and choose a packet rate that matches your flying:</p>
+
+<ul>
+  <li><strong>250 Hz</strong> — a good default for freestyle and general FPV.</li>
+  <li><strong>500 Hz or 1000 Hz</strong> — racing and proximity flying on supported hardware.</li>
+  <li><strong>50 Hz or 100 Hz</strong> — long range and low-altitude flights where link stability matters more than latency.</li>
+</ul>
+
+<p>If your radio and receiver support ELRS Model Match, enable it. Model Match ties the receiver to a specific model slot, so you cannot accidentally fly with the wrong model selected.</p>
+
+<h2>7. Set the telemetry ratio and discover sensors</h2>
+
+<p>Telemetry competes with control data for airtime. A ratio around 1:64 is a reasonable starting point for most FPV setups; use a lower ratio when you need faster telemetry and a higher ratio when you want to protect the control link. After setting the ratio, run “Discover sensors” and confirm that link quality, RSSI and battery voltage appear.</p>
+
+<p>Add the sensors you actually use to a telemetry screen. A screen full of values you never read is worse than two large, glanceable numbers.</p>
+
+<h2>8. Configure failsafe</h2>
+
+<p>Set the radio failsafe deliberately. In the model's failsafe menu, choose a custom mode with throttle at minimum and the other channels at a safe position, or use “Hold” if your flight controller handles failsafe itself. For Betaflight quads, the flight controller's failsafe is the primary behaviour, but the radio should still be configured so that a loss of link does not leave the throttle at its last value.</p>
+
+<p>Test it on the bench with the props off: switch the radio off and confirm the flight controller enters failsafe as expected.</p>
+
+<h2>9. Set switch warnings and throttle warning</h2>
+
+<p>Switch warnings prevent the radio from booting with a switch in the wrong position. Enable warnings for the arm switch, flight-mode switch and any switch that changes a critical mix. Also enable the throttle warning so the radio complains if the throttle is not at minimum when you power on.</p>
+
+<p>These two settings prevent the most common “why did it arm when I plugged it in” mistakes.</p>
+
+<h2>10. Add a timer and a throttle cut</h2>
+
+<p>Set a countdown timer that starts and stops with the throttle, or with a switch you can reach. Start with a conservative duration for your pack and adjust after a few flights. Add a throttle cut on a dedicated switch so you can disable the throttle instantly on the bench or after a crash.</p>
+
+<p>Make the timer large on the main screen. A timer you cannot see in the goggles is not a timer.</p>
+
+<h2>11. Set the backlight, haptic and inactivity alarm</h2>
+
+<p>Set the backlight timeout long enough to read the screen in the field, and enable the haptic feedback if your radio has it. Set the inactivity alarm so the radio does not sit in a bag with the screen on and drain the pack. These are small settings that make the radio feel finished.</p>
+
+<h2>12. Back up the models to the SD card</h2>
+
+<p>Once the model is set up and tested, copy the model files to the SD card and keep a second copy on your computer. EdgeTX stores models and settings on the SD card; a corrupted card or an accidental overwrite is much easier to recover from if you have a backup.</p>
+
+<p>Do the backup again after any major change — new aircraft, new switch layout, firmware update.</p>
+
+<h2>First-flight checklist</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Check</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sticks</td>
+      <td>Calibrated, centred, full range on the channel monitor</td>
+    </tr>
+    <tr>
+      <td>Battery</td>
+      <td>Correct chemistry, voltage range set, low warning tested</td>
+    </tr>
+    <tr>
+      <td>RF</td>
+      <td>CRSF/ELRS selected, packet rate and telemetry ratio set</td>
+    </tr>
+    <tr>
+      <td>Failsafe</td>
+      <td>Configured and bench-tested with props off</td>
+    </tr>
+    <tr>
+      <td>Switches</td>
+      <td>Warnings enabled, arm switch confirmed</td>
+    </tr>
+    <tr>
+      <td>Timer</td>
+      <td>Visible on the main screen, duration matched to the pack</td>
+    </tr>
+    <tr>
+      <td>Backup</td>
+      <td>Model files copied to SD card and computer</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>FAQ</h2>
+
+<h3>Do I need to do this for every model?</h3>
+<p>Some settings are radio-wide (date, calibration, backlight). Others are per-model (RF mode, failsafe, switches, timer). Create a template model with your preferred defaults, then copy it for each new aircraft.</p>
+
+<h3>Should I use 1000 Hz for freestyle?</h3>
+<p>Not by default. Higher packet rates reduce latency but also reduce range and telemetry headroom. Start at 250 Hz, and move up only if you are racing and your link quality stays healthy.</p>
+
+<h3>What is the most important setting on this list?</h3>
+<p>Failsafe, followed by switch warnings. Both are about preventing an unexpected motor start or a lost aircraft. Do them before the first flight, not after.</p>
+
+<p>If you are still binding the receiver, start with our <a href="https://radioskyrc.com/blogs/news/how-to-bind-elrs-receiver-edgetx">ELRS binding guide</a>. To choose between 2.4 GHz and the lower band, read <a href="https://radioskyrc.com/blogs/news/elrs-2-4ghz-vs-900mhz-dual-band">the dual-band explainer</a>. The <a href="https://radioskyrc.com/collections/fpv-and-racing-drone-remotes">FPV and racing radio collection</a> lists the current models.</p>

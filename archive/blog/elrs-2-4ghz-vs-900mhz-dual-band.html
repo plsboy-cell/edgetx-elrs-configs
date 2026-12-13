@@ -1,0 +1,122 @@
+<p>“Dual-band” is one of the most misunderstood specs on an ELRS radio. On the HelloRadioSky V12 it does not mean the radio transmits on 2.4 GHz and 900 MHz at the same time. It means the radio can run on either band, and you choose which one in the ELRS menu before you fly.</p>
+
+<p>That distinction matters, because 2.4 GHz and 868/915 MHz behave very differently in the air. This guide explains what each band is good at, where the range difference really comes from, and when paying for dual-band hardware is worth it.</p>
+
+<h2>What “dual-band” means on an ELRS radio</h2>
+
+<p>The V12 CNC MAX uses an internal ExpressLRS module built on the Semtech LR1121, which supports 2.4 GHz plus 868/915 MHz. Only one band is active at a time. You pick the band in the radio's ExpressLRS tools, and the receiver must be on the same band to connect.</p>
+
+<p>Some radios go further. The HelloRadioSky V15 uses a Gemini dual-frequency link that can use both bands together. That is a different feature from the V12's dual-band support. When you read “dual-band” in a spec sheet, check whether it means “either band” or “both bands simultaneously” — they are not the same thing.</p>
+
+<h2>2.4 GHz: the default for most FPV</h2>
+
+<p>2.4 GHz is where most FPV flying happens, and for good reasons. The band supports higher packet rates, which means lower control latency. Antennas are small, so they fit easily on a quad, on goggles and inside a radio. There is also more room for telemetry and for many pilots flying at the same field.</p>
+
+<p>The trade-off is that 2.4 GHz is crowded and less forgiving. It is used by Wi-Fi, Bluetooth, microwave ovens and many other radios. It also behaves more like light: it needs a clearer path, and it is attenuated more by trees, buildings and terrain. For racing, freestyle and line-of-sight flying, that is usually an acceptable trade.</p>
+
+<h2>868/915 MHz: the long-range band</h2>
+
+<p>The lower band — 868 MHz in Europe, 915 MHz in the US and some other regions — has a longer wavelength. Longer waves diffract around obstacles better and suffer less free-space path loss, which is why the band is associated with long range and low-altitude flying.</p>
+
+<p>It is not a free upgrade. Antennas are larger, packet rates are generally lower, and the band is regulated differently in every region. In Europe, 868 MHz operation comes with duty-cycle and power limits; in the US, 915 MHz sits inside an ISM band with its own hopping and power rules. Always match the radio version to your country and respect the legal limit.</p>
+
+<h2>Where the range difference actually comes from</h2>
+
+<p>Lower frequency has lower free-space path loss, but that is only one term in the link budget. Real range is set by:</p>
+
+<ul>
+  <li><strong>Transmit power and the legal limit</strong> — a 1 W radio limited to 100 mW by regional rules is a 100 mW radio in practice.</li>
+  <li><strong>Antenna gain, polarisation and placement</strong> — a poorly placed 900 MHz antenna can be worse than a well-installed 2.4 GHz one.</li>
+  <li><strong>Noise floor</strong> — a quiet band with modest power can outperform a crowded band with more power.</li>
+  <li><strong>Packet rate and telemetry ratio</strong> — more telemetry and higher packet rates reduce the time available for the control link.</li>
+</ul>
+
+<p>This is why “900 MHz goes further” is only a rule of thumb. In a clean environment with the same power and good antennas, the lower band usually wins at long range and low altitude. In a noisy field with a compromised antenna, it can lose.</p>
+
+<h2>Latency and control feel</h2>
+
+<p>2.4 GHz supports the highest ELRS packet rates, including 500 Hz and 1000 Hz on supported hardware. That is the band to choose for racing, tight freestyle and anything where stick-to-motor latency matters. 900 MHz generally runs at lower packet rates, which is fine for long-range cruising and fixed-wing flying but less suited to split-second proximity work.</p>
+
+<p>If you fly both styles, dual-band hardware lets you keep one radio and change the band per aircraft. You do not need two transmitters, and you do not need an external module for the lower band.</p>
+
+<h2>Antennas and installation</h2>
+
+<p>Antenna size is the most visible difference. A 900 MHz antenna is physically longer than a 2.4 GHz antenna for the same electrical design, which affects how it mounts on a quad and how exposed it is in a crash. Keep antennas away from carbon fibre, battery cables and the frame's conductive parts, and keep the active element clear of the props.</p>
+
+<p>Polarisation matters on both bands. If the transmitter antenna is vertical, the receiver antenna should be vertical too. On long-range builds, a diversity receiver with two antennas at different angles is often more valuable than a small increase in transmit power.</p>
+
+<h2>Regional rules you cannot ignore</h2>
+
+<p>Radio hardware is sold in regional versions for a reason. The same board may be limited to different power levels and duty cycles depending on where it is used. Before you switch bands, check the manual and the label on your module, and confirm that the receiver is on a legal band for your country. A dual-band radio does not make an illegal band legal.</p>
+
+<h2>When dual-band is worth it — and when it is not</h2>
+
+<p>Dual-band makes sense if you fly both compact FPV quads and long-range or low-altitude aircraft, or if you want one radio that can adapt when you travel. It also simplifies the bag: no external 900 MHz module, no second transmitter.</p>
+
+<p>It makes less sense if you only fly 2.4 GHz racing or freestyle. In that case, a single-band 2.4 GHz radio can be smaller and cheaper, and you are not paying for a band you never use. The V12's dual-band module is part of a package that also includes the colour screen, CNC gimbals and 21700 cells; judge the whole package, not the band count alone.</p>
+
+<h2>Band comparison</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>2.4 GHz ELRS</th>
+      <th>868 / 915 MHz ELRS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Best for</td>
+      <td>Racing, freestyle, line-of-sight FPV</td>
+      <td>Long range, low altitude, fixed wing</td>
+    </tr>
+    <tr>
+      <td>Packet rate</td>
+      <td>Higher, up to 500–1000 Hz on supported hardware</td>
+      <td>Lower, typically well below 2.4 GHz rates</td>
+    </tr>
+    <tr>
+      <td>Antenna size</td>
+      <td>Small</td>
+      <td>Larger</td>
+    </tr>
+    <tr>
+      <td>Obstacle penetration</td>
+      <td>Lower</td>
+      <td>Better diffraction around terrain and trees</td>
+    </tr>
+    <tr>
+      <td>Interference</td>
+      <td>More crowded (Wi-Fi, Bluetooth)</td>
+      <td>Usually quieter, but regional rules vary</td>
+    </tr>
+    <tr>
+      <td>Power limits</td>
+      <td>Region-dependent</td>
+      <td>Region-dependent, often stricter</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>How to switch bands on an EdgeTX radio</h2>
+
+<ol>
+  <li>Open <strong>Tools → ExpressLRS</strong> on the radio.</li>
+  <li>Select the band or RF mode supported by your module and legal in your region.</li>
+  <li>Make sure the receiver is on the same band. A 2.4 GHz receiver will not answer a 900 MHz transmission.</li>
+  <li>Re-check the link in the telemetry page before arming. If you use a binding phrase, the receiver should reconnect automatically once both sides are on the same band.</li>
+</ol>
+
+<p>If you are not sure which band suits your flying, start on 2.4 GHz for setup and short-range testing, then move to the lower band only when you have a long-range aircraft and a legal power setting. The <a href="https://radioskyrc.com/products/helloradiosky-v12-cnc-max">V12 CNC MAX</a> covers both bands in one body; the <a href="https://radioskyrc.com/collections/long-range-and-pro-drone-remotes">long-range collection</a> lists the full-size options, and our <a href="https://radioskyrc.com/blogs/news/how-to-bind-elrs-receiver-edgetx">ELRS binding guide</a> covers the first connection.</p>
+
+<h2>FAQ</h2>
+
+<h3>Does dual-band mean twice the range?</h3>
+<p>No. It means you can choose the band that suits the flight. Actual range depends on power limits, antennas, packet rate and the environment.</p>
+
+<h3>Can I use both bands at the same time on the V12?</h3>
+<p>No. The V12 operates on one band at a time. Simultaneous dual-frequency links are a separate feature found on Gemini-equipped radios such as the V15.</p>
+
+<h3>Which band should I use for a first FPV build?</h3>
+<p>Start with 2.4 GHz. It has the widest hardware support, the smallest antennas and the highest packet rates. Move to 868/915 MHz when you specifically need long-range or low-altitude performance and have confirmed the legal limits for your country.</p>

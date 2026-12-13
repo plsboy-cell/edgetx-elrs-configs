@@ -1,0 +1,117 @@
+<p>Binding an ExpressLRS receiver to an EdgeTX radio is a five-minute job once you know which of the two binding methods you are using. The mistakes usually come from mixing methods, using different ELRS major versions, or forgetting to enable CRSF in Betaflight.</p>
+
+<p>This guide covers the whole chain: getting the receiver into bind mode, binding it from the radio, and confirming stick input in Betaflight. The same steps apply to the HelloRadioSky HR7 and HR8E receivers and to most other ELRS receivers.</p>
+
+<h2>What you need</h2>
+
+<ul>
+  <li>An EdgeTX radio with internal or external ExpressLRS — for example the <a href="https://radioskyrc.com/products/helloradiosky-v12-cnc-max">V12 CNC MAX</a> or <a href="https://radioskyrc.com/products/helloradiosky-v16-max">V16 MAX</a>.</li>
+  <li>An ELRS receiver such as the <a href="https://radioskyrc.com/collections/remote-accessories-and-power">HR7 or HR8E</a>, wired to a flight controller or a test setup.</li>
+  <li>A charged radio battery and a way to power the receiver (USB, BEC or a bench supply).</li>
+  <li>Betaflight or another flight-controller configurator if you want to verify channels.</li>
+</ul>
+
+<h2>How ELRS binding actually works</h2>
+
+<p>ExpressLRS supports two binding methods, and they are not interchangeable:</p>
+
+<ol>
+  <li><strong>Binding phrase.</strong> You set the same phrase on the transmitter and the receiver. Both calculate the same binding key, so they connect automatically without a bind button. This is the method most pilots should use.</li>
+  <li><strong>Traditional bind.</strong> You put the receiver into bind mode and trigger “Bind” from the radio's ELRS menu. The transmitter sends its binding key over the air and the receiver stores it.</li>
+</ol>
+
+<p>Both methods require the transmitter and receiver to run the same ELRS major version (for example, both on ELRS 3.x). A 3.x transmitter will not bind to a 2.x receiver without updating one of them.</p>
+
+<h2>Method 1: bind with a binding phrase (recommended)</h2>
+
+<ol>
+  <li>Power the receiver and connect to its Wi-Fi access point. The receiver broadcasts an access point named something like <code>ExpressLRS RX</code> after a few seconds.</li>
+  <li>Open the web interface and enter a binding phrase in the field provided. Use a phrase you will remember — it acts like a password for your link.</li>
+  <li>Save and reboot the receiver.</li>
+  <li>On the radio, open <strong>Tools → ExpressLRS</strong>. Enter the same binding phrase in the transmitter settings and save.</li>
+  <li>Power-cycle both. The receiver LED should stop blinking and go solid once the link is established.</li>
+</ol>
+
+<p>The advantage of a binding phrase is repeatability: every receiver you set to the same phrase will connect to your radio without a bind procedure. If you fly several quads, this is the fastest workflow.</p>
+
+<h2>Method 2: bind with the radio's Bind command</h2>
+
+<ol>
+  <li>Power the receiver and put it into bind mode. On most ELRS receivers, power-cycle it three times in a row — roughly one second on, one second off — and it will start blinking rapidly.</li>
+  <li>On the radio, open <strong>Tools → ExpressLRS</strong>. If you use an internal module, make sure the internal RF is set to CRSF/ELRS. If you use an external module, select the external module and set its protocol to CRSF.</li>
+  <li>Select <strong>Bind</strong> and confirm. Keep the radio close to the receiver during binding.</li>
+  <li>Wait for the receiver LED to go solid. If it keeps blinking, repeat the bind and check the firmware version.</li>
+</ol>
+
+<p>Some receivers also have a physical bind button. If yours does, holding it while powering up puts the receiver into bind mode without the triple power-cycle.</p>
+
+<h2>Configure the flight controller</h2>
+
+<p>Binding only creates the radio link. The flight controller still needs to receive the channels:</p>
+
+<ol>
+  <li>In Betaflight, open <strong>Ports</strong> and enable <strong>Serial RX</strong> on the UART the receiver is wired to.</li>
+  <li>Open <strong>Configuration → Receiver</strong> and set the receiver mode to <strong>Serial (CRSF)</strong>.</li>
+  <li>Set the channel map to <strong>AETR</strong> unless your build uses a different order.</li>
+  <li>Power-cycle the flight controller and check the receiver tab. Move each stick and confirm the channel bars follow smoothly.</li>
+  <li>Set a failsafe behaviour in Betaflight and test it with the radio switched off — props off, on the bench.</li>
+</ol>
+
+<h2>Check the link quality</h2>
+
+<p>With the radio and receiver connected, open the ELRS telemetry page on the radio. You should see link quality (LQ), RSSI dBm and SNR. LQ near 100 with the receiver on the bench is normal. If LQ drops when you move a few metres away, check antennas before flying: a disconnected or damaged antenna is the most common cause of a short-range link.</p>
+
+<h2>Troubleshooting</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Symptom</th>
+      <th>Likely cause</th>
+      <th>Fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Receiver LED keeps blinking after Bind</td>
+      <td>Different ELRS major versions, or Bind not triggered on the right module</td>
+      <td>Update both to the same ELRS version; confirm internal vs external module selection</td>
+    </tr>
+    <tr>
+      <td>Receiver LED solid but no stick movement</td>
+      <td>Serial RX not enabled, wrong UART, or wrong receiver protocol</td>
+      <td>Check Ports, UART wiring and set receiver mode to CRSF</td>
+    </tr>
+    <tr>
+      <td>Channels move in the wrong order</td>
+      <td>Channel map mismatch</td>
+      <td>Set AETR (or the map your build expects) and re-check</td>
+    </tr>
+    <tr>
+      <td>Link works on the bench, fails at range</td>
+      <td>Antenna damage, poor placement, or mismatched power settings</td>
+      <td>Inspect and re-seat antennas; check regional power limits; run a range check</td>
+    </tr>
+    <tr>
+      <td>Receiver will not enter bind mode</td>
+      <td>Power-cycle timing or no bind button</td>
+      <td>Cycle power three times with about one second on/off; or use the binding phrase method</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>FAQ</h2>
+
+<h3>How do I know the receiver is bound?</h3>
+<p>The receiver LED changes from a fast blink to a solid light, and the radio's ELRS telemetry page shows link quality and RSSI instead of zeros.</p>
+
+<h3>Do I need to bind again after updating firmware?</h3>
+<p>If you update both sides and keep the same binding phrase, no. If you use traditional binding and the update resets the receiver's stored key, bind again.</p>
+
+<h3>Can I bind more than one receiver to the same radio?</h3>
+<p>Yes. With a binding phrase, every receiver set to that phrase will connect. With traditional binding, each receiver must be bound individually. Use a separate model slot for each aircraft.</p>
+
+<h3>Does binding affect range?</h3>
+<p>No. Binding only establishes the key. Range is set by RF power, antennas, packet rate and the environment.</p>
+
+<p>Once the link is working, the next step is setting up telemetry and logical switches so the radio tells you when the link is getting weak. If you are still choosing a radio, the <a href="https://radioskyrc.com/collections/fpv-and-racing-drone-remotes">FPV and racing collection</a> lists the compact and full-size options, and our <a href="https://radioskyrc.com/blogs/news/boxer-vs-helloradiosky-v12">Boxer vs V12 comparison</a> covers the two most common starting points.</p>
