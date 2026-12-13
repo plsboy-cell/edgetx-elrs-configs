@@ -1,6 +1,6 @@
 <p>Binding an ExpressLRS receiver to an EdgeTX radio is a five-minute job once you know which of the two binding methods you are using. The mistakes usually come from mixing methods, using different ELRS major versions, or forgetting to enable CRSF in Betaflight.</p>
 
-<p>This guide covers the whole chain: getting the receiver into bind mode, binding it from the radio, and confirming stick input in Betaflight. The same steps apply to the HelloRadioSky HR7 and HR8E receivers and to most other ELRS receivers.</p>
+<p>This guide covers the whole chain: getting the receiver into bind mode, binding it from the radio, and confirming stick input in Betaflight. The same general steps apply to most ELRS receivers; check the receiver manual for its exact bind procedure.</p>
 
 <h2>What you need</h2>
 
@@ -22,7 +22,7 @@
 
 <p>Both methods require the transmitter and receiver to run the same ELRS major version (for example, both on ELRS 3.x). A 3.x transmitter will not bind to a 2.x receiver without updating one of them.</p>
 
-<h2>Method 1: bind with a binding phrase (recommended)</h2>
+<h2>Method 1: bind with a binding phrase (alternative, if supported)</h2>
 
 <ol>
   <li>Power the receiver and connect to its Wi-Fi access point. The receiver broadcasts an access point named something like <code>ExpressLRS RX</code> after a few seconds.</li>
@@ -32,16 +32,19 @@
   <li>Power-cycle both. The receiver LED should stop blinking and go solid once the link is established.</li>
 </ol>
 
-<p>The advantage of a binding phrase is repeatability: every receiver you set to the same phrase will connect to your radio without a bind procedure. If you fly several quads, this is the fastest workflow.</p>
+<p>The advantage of a binding phrase is repeatability: every receiver you set to the same phrase will connect to your radio without a bind procedure. This method depends on receiver firmware and a web interface that exposes the binding phrase field. The HelloRadioSky manuals describe the power-cycle method below, so use this alternative only if your receiver supports it.</p>
 
-<h2>Method 2: bind with the radio's Bind command</h2>
+<h2>Method 2: bind with the radio's Bind command (manual procedure)</h2>
 
 <ol>
-  <li>Power the receiver and put it into bind mode. On most ELRS receivers, power-cycle it three times in a row — roughly one second on, one second off — and it will start blinking rapidly.</li>
-  <li>On the radio, open <strong>Tools → ExpressLRS</strong>. If you use an internal module, make sure the internal RF is set to CRSF/ELRS. If you use an external module, select the external module and set its protocol to CRSF.</li>
+  <li><strong>Turn the radio off.</strong> The manual procedure starts with the transmitter powered down.</li>
+  <li>Power the receiver and put it into bind mode. On most ELRS receivers, cycle power three times, counting each power-up after the LED lights; the receiver LED will start blinking rapidly.</li>
+  <li>Turn the radio on and open <strong>Tools → ExpressLRS</strong>. If you use an internal module, make sure the internal RF is set to CRSF/ELRS. If you use an external module, select the external module and set its protocol to CRSF.</li>
   <li>Select <strong>Bind</strong> and confirm. Keep the radio close to the receiver during binding.</li>
   <li>Wait for the receiver LED to go solid. If it keeps blinking, repeat the bind and check the firmware version.</li>
 </ol>
+
+<p>This is the method described in the HelloRadioSky V12, V14, V15 and V16 manuals. Follow the manual for your exact model if the menu names differ.</p>
 
 <p>Some receivers also have a physical bind button. If yours does, holding it while powering up puts the receiver into bind mode without the triple power-cycle.</p>
 
@@ -95,7 +98,7 @@
     <tr>
       <td>Receiver will not enter bind mode</td>
       <td>Power-cycle timing or no bind button</td>
-      <td>Cycle power three times with about one second on/off; or use the binding phrase method</td>
+      <td>Turn the radio off, then cycle receiver power three times, counting each power-up after the LED lights; or use the binding phrase method if supported</td>
     </tr>
   </tbody>
 </table>

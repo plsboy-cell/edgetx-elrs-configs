@@ -14,9 +14,11 @@
 
 <h2>3. Set the battery range and low-voltage warning</h2>
 
-<p>Tell the radio what battery it is running. For a 2S Li-ion pack such as two 18650 or 21700 cells, a sensible starting range is 6.0 V minimum to 8.4 V maximum, with a low warning around 6.8 V. Adjust the warning to your cells and how hard you fly; the goal is to land before the pack is flat, not to squeeze out the last minute.</p>
+<p>Tell the radio which pack it is running, and use only the cells approved for that model. The V12 is approved for 2 × 3.7 V 21700 Li-ion cells only — do not use 18650 cells in the V12. The V14 accepts 2 × 18650, 2 × 21700 or a 2S LiPo pack. The V16 accepts 2 × 18650 or a 2S LiPo pack. Do not use 3.6 V 18650 cells or 2S 6.6 V LiFe packs in any of these radios. Check the manual for your exact model before changing cell type.</p>
 
-<p>Check the voltage reading against a multimeter once. If the radio reads high or low, use the battery calibration setting to correct it.</p>
+<p>All three radios list a working voltage of 6.6–8.4 V DC. Set the low-voltage warning above the cutoff you want to land at — around 6.8–7.0 V is a practical starting point — and adjust it to your cells and flying style. The goal is to land before the pack is flat, not to squeeze out the last minute.</p>
+
+<p>The V14 and V16 use a 0.2% battery sensor; the manual says this removes the need for multimeter calibration. On the V12, compare the reading once against a multimeter and use the calibration setting only if it is clearly off.</p>
 
 <h2>4. Turn off the ADC filter for quadcopters</h2>
 
