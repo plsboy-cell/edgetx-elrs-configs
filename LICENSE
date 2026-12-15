@@ -1,3 +1,11 @@
+Scope note: this license covers only the original notes and snippets in this
+repository (this file, README.md, docs/, edgetx/, betaflight/, archive/, and the
+Markdown files in guides/). It does not cover the official brand files in
+firmware/, manuals/, sd-card/, drawings/ or the official PDF guides in guides/.
+Those remain copyright 深圳市聚创芯科技有限公司 (Shenzhen Juchuangxin Technology
+Co., Ltd.), are mirrored as-is for convenience, and are not licensed under MIT.
+See NOTICE.md.
+
 MIT License
 
 Copyright (c) 2026 HelloRadioSky
