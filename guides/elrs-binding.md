@@ -36,6 +36,14 @@ A binding phrase is not a secret — it can be read out of the receiver. Treat i
 2. Join its WiFi (`ExpressLRS`) and open `http://10.0.0.1/`, password `expresslrs`.
 3. Configure the receiver as shown in the PDF. If CH9 has to output PWM rather than CRSF/SBUS, set it to 50 Hz at the step the guide marks as STEP 5.
 
+## Receivers and binding post
+
+The receivers covered here, and the long-form binding walkthrough, are on radioskyrc.com (the authorized dealer storefront for these radios):
+
+- [HR8E ELRS receiver](https://radioskyrc.com/products/helloradiosky-hr8e?utm_source=github&utm_medium=referral&utm_campaign=elrs-binding&utm_content=elrs-binding-hr8e)
+- [HR7E ELRS receiver](https://radioskyrc.com/products/helloradiosky-hr7e?utm_source=github&utm_medium=referral&utm_campaign=elrs-binding&utm_content=elrs-binding-hr7e)
+- [How to bind an ELRS receiver to an EdgeTX radio](https://radioskyrc.com/blogs/news/how-to-bind-elrs-receiver-edgetx?utm_source=github&utm_medium=referral&utm_campaign=elrs-binding&utm_content=elrs-binding-post)
+
 ## SBUS output
 
 SBUS on HR8E / HR7E needs a special firmware build, not a menu toggle: the official guide names `HR9E` for the HR8E and `HR7E-8CH` for the HR7E, which correspond to `HR8E-9CH-firmware.bin` and `HR7E-8CH-firmware.bin` in [`firmware/`](../firmware/). They are flashed over the receiver WiFi WebUI, where you select serial TX and SBUS output.

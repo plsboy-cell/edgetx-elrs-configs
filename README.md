@@ -47,7 +47,9 @@ Filenames are exactly as published upstream, so they can be matched against the 
 
 For V15 the firmware here is the build from the official download page (EN NoAi, 3,096,576 bytes). The docs hub also hosts a `HelloRadioSky-V15-2.12EN-firmware.uf2` that is not byte-identical to it; we mirror only the download-page build so there are not two different files called "2.12".
 
-Related product pages: [V12 CNC MAX](https://radioskyrc.com/products/helloradiosky-v12-cnc-max) · [V14 MAX R9](https://radioskyrc.com/products/helloradiosky-v14-max-r9) · [V15 Ultra](https://radioskyrc.com/products/helloradiosky-v15-ultra) · [V15 RDC](https://radioskyrc.com/products/helloradiosky-v15-rdc) · [V16 MAX](https://radioskyrc.com/products/helloradiosky-v16-max)
+Related product pages: [V12 CNC MAX](https://radioskyrc.com/products/helloradiosky-v12-cnc-max?utm_source=github&utm_medium=referral&utm_campaign=firmware-mirror&utm_content=readme-v12-cnc-max) · [V14 MAX R9](https://radioskyrc.com/products/helloradiosky-v14-max-r9?utm_source=github&utm_medium=referral&utm_campaign=firmware-mirror&utm_content=readme-v14-max-r9) · [V15 Ultra](https://radioskyrc.com/products/helloradiosky-v15-ultra?utm_source=github&utm_medium=referral&utm_campaign=firmware-mirror&utm_content=readme-v15-ultra) · [V15 RDC](https://radioskyrc.com/products/helloradiosky-v15-rdc?utm_source=github&utm_medium=referral&utm_campaign=firmware-mirror&utm_content=readme-v15-rdc) · [V16 MAX](https://radioskyrc.com/products/helloradiosky-v16-max?utm_source=github&utm_medium=referral&utm_campaign=firmware-mirror&utm_content=readme-v16-max)
+
+Receivers: [HR7E](https://radioskyrc.com/products/helloradiosky-hr7e?utm_source=github&utm_medium=referral&utm_campaign=firmware-mirror&utm_content=readme-hr7e) · [HR8E](https://radioskyrc.com/products/helloradiosky-hr8e?utm_source=github&utm_medium=referral&utm_campaign=firmware-mirror&utm_content=readme-hr8e)
 
 ### Not mirrored here
 
@@ -73,9 +75,11 @@ Short notes on the official procedures, with the official PDF for each:
 
 Notes we publish on radioskyrc.com:
 
-- [How to bind an ELRS receiver to an EdgeTX radio](https://radioskyrc.com/blogs/news/how-to-bind-elrs-receiver-edgetx)
-- [EdgeTX first setup: 12 settings to change](https://radioskyrc.com/blogs/news/edgetx-first-setup-12-settings)
-- [ELRS 2.4GHz vs 900MHz: what dual-band really means](https://radioskyrc.com/blogs/news/elrs-2-4ghz-vs-900mhz-dual-band)
+- [How to bind an ELRS receiver to an EdgeTX radio](https://radioskyrc.com/blogs/news/how-to-bind-elrs-receiver-edgetx?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=readme-binding-guide)
+- [EdgeTX first setup: 12 settings to change](https://radioskyrc.com/blogs/news/edgetx-first-setup-12-settings?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=readme-first-setup)
+- [ELRS 2.4GHz vs 900MHz: what dual-band really means](https://radioskyrc.com/blogs/news/elrs-2-4ghz-vs-900mhz-dual-band?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=readme-elrs-band)
+- [HelloRadioSky V16 firmware upgrade guide: SD card steps](https://radioskyrc.com/blogs/news/v16-firmware-upgrade-guide?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=readme-v16-firmware-upgrade)
+- [Gimbal mode change: Mode 1 vs Mode 2](https://radioskyrc.com/blogs/news/gimbal-mode-change-guide?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=readme-gimbal-mode-change)
 
 ## Compatibility
 

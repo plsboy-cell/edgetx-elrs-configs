@@ -11,6 +11,18 @@ Notes on the official upgrade routes. The step-by-step instructions and diagrams
 | V16 | Copy `.bin` to the SD card, then flash from the radio bootloader | [Guide of V16 Firmware Upgrade.pdf](Guide%20of%20V16%20Firmware%20Upgrade.pdf) |
 | V16 (recovery) | Reflash over USB with EdgeTX Companion and the Zadig STM32 driver | [Guide of V16 Reflash Firmware by EdgeTX Companion.pdf](Guide%20of%20V16%20Reflash%20%26nbsp%3BFirmware%20by%20EdgeTX%20Companion.pdf) |
 
+## Radios and upgrade posts
+
+The radios on this page are sold by radioskyrc.com. Only V16 has a dedicated firmware-upgrade walkthrough on the blog so far; the V12, V14 and V15 routes are covered by the official PDFs above.
+
+| Radio | Product page | Blog post |
+|---|---|---|
+| V12 CNC MAX | [radioskyrc.com](https://radioskyrc.com/products/helloradiosky-v12-cnc-max?utm_source=github&utm_medium=referral&utm_campaign=firmware-upgrade&utm_content=firmware-upgrade-v12) | — |
+| V14 MAX R9 | [radioskyrc.com](https://radioskyrc.com/products/helloradiosky-v14-max-r9?utm_source=github&utm_medium=referral&utm_campaign=firmware-upgrade&utm_content=firmware-upgrade-v14) | — |
+| V15 Ultra | [radioskyrc.com](https://radioskyrc.com/products/helloradiosky-v15-ultra?utm_source=github&utm_medium=referral&utm_campaign=firmware-upgrade&utm_content=firmware-upgrade-v15-ultra) | — |
+| V15 RDC | [radioskyrc.com](https://radioskyrc.com/products/helloradiosky-v15-rdc?utm_source=github&utm_medium=referral&utm_campaign=firmware-upgrade&utm_content=firmware-upgrade-v15-rdc) | — |
+| V16 MAX | [radioskyrc.com](https://radioskyrc.com/products/helloradiosky-v16-max?utm_source=github&utm_medium=referral&utm_campaign=firmware-upgrade&utm_content=firmware-upgrade-v16) | [V16 firmware upgrade guide](https://radioskyrc.com/blogs/news/v16-firmware-upgrade-guide?utm_source=github&utm_medium=referral&utm_campaign=firmware-upgrade&utm_content=firmware-upgrade-v16-post) |
+
 ## Points that trip people up
 
 - **Install batteries first.** USB power alone is not enough for flashing on V12 / V15.

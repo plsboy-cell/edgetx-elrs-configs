@@ -21,6 +21,12 @@ Official file: [Guide on Gimbal Mode Change.pdf](Guide%20on%20Gimbal%20Mode%20Ch
 - Change the matching setting in the operating system as well: EdgeTX keeps its own per-stick mode / gimbal type setting, and a radio that is mechanically Mode 1 but configured as Mode 2 will look fine on the bench and wrong in the air.
 - Re-run stick calibration after any gimbal adjustment, then check full travel and centering in the channel monitor.
 
+## Related post
+
+Mode 1 vs Mode 2, and which stick feel to pick, written up on our shop blog:
+
+- [HelloRadioSky Gimbal Mode Change: Mode 1 vs Mode 2](https://radioskyrc.com/blogs/news/gimbal-mode-change-guide?utm_source=github&utm_medium=referral&utm_campaign=gimbal-mode-change&utm_content=gimbal-mode-change-post)
+
 ## Official sources
 
 - https://helloradiosky.com/download/ — official download page (Manual tab → gimbal mode guide)
