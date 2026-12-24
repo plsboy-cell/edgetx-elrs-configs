@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeTX and ELRS Troubleshooting Index | HelloRadioSky Field Notes</title>
+<meta name="description" content="Symptom-first EdgeTX and ExpressLRS troubleshooting index: script stuck loading, radio won't boot, SD restore, switch mode, arming and model match.">
+<link rel="canonical" href="https://plsboy-cell.github.io/edgetx-elrs-configs/troubleshooting.html">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./index.html">HelloRadioSky Field Notes</a>
+    <nav class="top">
+      <a href="./binding.html">Binding</a>
+      <a href="./first-setup.html">First setup</a>
+      <a href="./lq-telemetry.html">LQ telemetry</a>
+      <a href="./range-check.html">Range check</a>
+      <a href="./troubleshooting.html">Troubleshooting</a>
+      <a href="./receivers.html">Receivers</a>
+      <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>EdgeTX and ELRS troubleshooting index</h1>
+  <p class="lead">Start with the symptom, not the firmware version. These are the problems that most often look like hardware faults but turn out to be a path, a mode or a setting.</p>
+
+  <h2>Quick triage</h2>
+  <table>
+    <thead><tr><th>Symptom</th><th>First check</th><th>Guide</th></tr></thead>
+    <tbody>
+      <tr><td>ExpressLRS Lua stuck on “Loading”</td><td>SD card path and script version</td><td><a href="https://radioskyrc.com/blogs/news/elrs-script-stuck-loading-edgetx">Script stuck loading</a></td></tr>
+      <tr><td>Radio will not boot after a flash</td><td>USB mode and EdgeTX Buddy recovery</td><td><a href="https://radioskyrc.com/blogs/news/edgetx-usb-recovery-buddy">USB recovery</a></td></tr>
+      <tr><td>Models or SD files disappeared</td><td>Backup before reformatting or restoring</td><td><a href="https://radioskyrc.com/blogs/news/edgetx-restore-sd-card-files">Restore SD files</a></td></tr>
+      <tr><td>3-position switch shows only 2 positions</td><td>ELRS switch mode and channel range</td><td><a href="https://radioskyrc.com/blogs/news/elrs-switch-mode-3-position-switch">Switch mode</a></td></tr>
+      <tr><td>Lua says “Armed” and the fan will not stop</td><td>CH5 / arm channel mapping</td><td><a href="https://radioskyrc.com/blogs/news/elrs-ch5-armed-fan">CH5 armed</a></td></tr>
+      <tr><td>The wrong model responds</td><td>ELRS Model Match and receiver binding</td><td><a href="https://radioskyrc.com/blogs/news/elrs-model-match-id">Model Match</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Guides by symptom</h2>
+  <div class="grid">
+    <a class="card" href="https://radioskyrc.com/blogs/news/elrs-script-stuck-loading-edgetx">
+      <strong>ExpressLRS script stuck loading</strong>
+      <span>Check the SD path, script version and what the Lua actually loads before reflashing.</span>
+    </a>
+    <a class="card" href="https://radioskyrc.com/blogs/news/edgetx-usb-recovery-buddy">
+      <strong>Radio won't boot: USB recovery</strong>
+      <span>Use EdgeTX Buddy to recover a radio that stopped booting after a firmware update.</span>
+    </a>
+    <a class="card" href="https://radioskyrc.com/blogs/news/edgetx-restore-sd-card-files">
+      <strong>Restore SD card files</strong>
+      <span>Put models, scripts and sounds back without overwriting the wrong folder.</span>
+    </a>
+    <a class="card" href="https://radioskyrc.com/blogs/news/elrs-switch-mode-3-position-switch">
+      <strong>3-position switch shows 2</strong>
+      <span>Fix the ELRS switch mode and channel range so all three positions register.</span>
+    </a>
+    <a class="card" href="https://radioskyrc.com/blogs/news/elrs-ch5-armed-fan">
+      <strong>Armed message and fan</strong>
+      <span>Why CH5 can make the Lua report “Armed” and keep the fan running on the bench.</span>
+    </a>
+    <a class="card" href="https://radioskyrc.com/blogs/news/elrs-model-match-id">
+      <strong>ELRS Model Match</strong>
+      <span>One radio, many aircraft, no rebinds: how model match ties a receiver to a model slot.</span>
+    </a>
+  </div>
+
+  <div class="callout">
+    <strong>Back up before you repair.</strong> Copy the MODELS and SCRIPTS folders to your computer before reformatting the SD card or reflashing the radio. A backup turns a bad flash from a lost weekend into a ten-minute restore.
+  </div>
+
+  <div class="cta">
+    <h2>Start from a known-good setup</h2>
+    <p>If the radio is new, run the <a href="./first-setup.html">EdgeTX first setup checklist</a>. If the receiver has never been bound, start with the <a href="./binding.html">binding checklist</a>.</p>
+    <p>Receiver-specific notes: <a href="./receivers.html">HR7E and HR8E setup</a>.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 HelloRadioSky. <a href="https://radioskyrc.com">radioskyrc.com</a> · <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

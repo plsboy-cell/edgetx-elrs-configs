@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR7E and HR8E ELRS Receiver Setup | HelloRadioSky Field Notes</title>
+<meta name="description" content="HR7E and HR8E receiver notes: triple power-cycle binding, 9-channel PWM with CH5 arm and CH9 at 50Hz, and SBUS output setup.">
+<link rel="canonical" href="https://plsboy-cell.github.io/edgetx-elrs-configs/receivers.html">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./index.html">HelloRadioSky Field Notes</a>
+    <nav class="top">
+      <a href="./binding.html">Binding</a>
+      <a href="./first-setup.html">First setup</a>
+      <a href="./lq-telemetry.html">LQ telemetry</a>
+      <a href="./range-check.html">Range check</a>
+      <a href="./troubleshooting.html">Troubleshooting</a>
+      <a href="./receivers.html">Receivers</a>
+      <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>HR7E and HR8E ELRS receiver setup</h1>
+  <p class="lead">Short notes for the receiver side: binding without a button, PWM channel mapping, and switching an output to SBUS. Check the firmware target before you change a setting.</p>
+
+  <h2>Receiver guides</h2>
+  <div class="grid">
+    <a class="card" href="https://radioskyrc.com/blogs/news/hr7e-hr8e-binding-triple-power-cycle">
+      <strong>HR7E / HR8E binding</strong>
+      <span>The triple power-cycle method, LED states and what to check when Bind does not stick.</span>
+    </a>
+    <a class="card" href="https://radioskyrc.com/blogs/news/hr8e-9ch-pwm-ch5-arm-ch9-50hz">
+      <strong>HR8E 9-channel PWM</strong>
+      <span>Map CH5 to arm and set CH9 to 50Hz without losing the other channels.</span>
+    </a>
+    <a class="card" href="https://radioskyrc.com/blogs/news/hr8e-hr7e-sbus-output-flight-controller">
+      <strong>HR8E / HR7E SBUS output</strong>
+      <span>The firmware target and two WebUI settings that switch the output from PWM to SBUS.</span>
+    </a>
+  </div>
+
+  <h2>Which output do you need?</h2>
+  <table>
+    <thead><tr><th>Output</th><th>Use it when</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>PWM</td><td>Each channel goes to a separate pad or servo</td><td>Check the channel map and the arm channel before flight.</td></tr>
+      <tr><td>SBUS</td><td>One serial wire to the flight controller</td><td>Requires the SBUS firmware target and the matching WebUI output setting.</td></tr>
+      <tr><td>CRSF</td><td>The flight controller expects a CRSF receiver</td><td>Use the CRSF target; do not mix SBUS and CRSF settings.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Firmware target first, settings second.</strong> If the receiver is flashed with the PWM target, changing a WebUI dropdown will not turn it into SBUS. Confirm the target, then change the output setting.
+  </div>
+
+  <div class="cta">
+    <h2>Related checklists</h2>
+    <p>New receiver: <a href="./binding.html">ELRS binding checklist</a> · New radio: <a href="./first-setup.html">EdgeTX first setup</a></p>
+    <p>Something not working: <a href="./troubleshooting.html">Troubleshooting index</a> · <a href="./lq-telemetry.html">LQ telemetry checklist</a></p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 HelloRadioSky. <a href="https://radioskyrc.com">radioskyrc.com</a> · <a href="https://github.com/plsboy-cell/edgetx-elrs-configs">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
