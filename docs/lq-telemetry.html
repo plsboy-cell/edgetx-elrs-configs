@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ELRS LQ and RSSI Telemetry Checklist | HelloRadioSky Field Notes</title>
-<meta name="description" content="Add LQ and RSSI telemetry to an EdgeTX radio, set useful alarms and understand what the numbers mean.">
+<meta name="description" content="Add LQ and RSSI dBm telemetry to an EdgeTX radio, set alarms 5-10 dBm above the sensitivity limit and read what the OSD numbers mean.">
 <link rel="canonical" href="https://plsboy-cell.github.io/edgetx-elrs-configs/lq-telemetry.html">
 <link rel="stylesheet" href="./style.css">
 </head>
@@ -37,11 +37,12 @@
   </ul>
 
   <h2>Set alarms</h2>
-  <p>These are starting points, not universal limits:</p>
+  <p>These are starting points from the ExpressLRS documentation, not universal limits:</p>
   <ul class="check">
-    <li>LQ warning around <strong>70</strong>.</li>
-    <li>LQ critical around <strong>50</strong>.</li>
-    <li>RSSI warning based on your own range test. Do not copy a number from another aircraft.</li>
+    <li>LQ alarm: start at <strong>60</strong>.</li>
+    <li>RSSI dBm alarm: set it <strong>5-10 dBm above the sensitivity limit</strong> shown in the Lua script for your packet rate (for example, -108 dBm at 250 Hz, so about -103 to -98 dBm).</li>
+    <li>On the OSD, use <code>Link Quality</code> and <code>RSSI dBm value</code>, not <code>RSSI Value</code>; set RSSI Channel and RSSI_ADC to Disabled in Betaflight.</li>
+    <li>A reading such as <code>27:100</code> means RF mode index 27 and LQ 100%.</li>
   </ul>
 
   <div class="callout">
@@ -57,6 +58,7 @@
 
   <div class="cta">
     <h2>Related guides</h2>
+    <p><a href="https://radioskyrc.com/blogs/news/elrs-lq-vs-rssi-dbm-osd">LQ vs RSSI dBm: how to read your ELRS link on the OSD</a></p>
     <p><a href="https://radioskyrc.com/blogs/news/elrs-2-4ghz-vs-900mhz-dual-band">ELRS 2.4GHz vs 900MHz: what dual-band really means</a></p>
     <p><a href="https://radioskyrc.com/blogs/news/how-to-bind-elrs-receiver-edgetx">How to bind an ELRS receiver to an EdgeTX radio</a></p>
     <p>Next: <a href="./range-check.html">Range check and antenna placement</a></p>

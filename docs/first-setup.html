@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EdgeTX First Setup: 12 Settings Checklist | HelloRadioSky Field Notes</title>
-<meta name="description" content="Twelve EdgeTX settings to change before the first flight: calibration, battery range, ADC filter, RF mode, telemetry, failsafe and backup.">
+<title>EdgeTX First Setup and ELRS First Flight | HelloRadioSky Field Notes</title>
+<meta name="description" content="Twelve EdgeTX first-setup settings plus the ELRS first-flight checklist: CRSF, baud rate, ADC filter, AUX1 arming, bench test and Betaflight preset.">
 <link rel="canonical" href="https://plsboy-cell.github.io/edgetx-elrs-configs/first-setup.html">
 <link rel="stylesheet" href="./style.css">
 </head>
@@ -32,11 +32,11 @@
     <li><strong>1. Date and time.</strong> Set the clock so logs and telemetry timestamps are usable.</li>
     <li><strong>2. Stick and slider calibration.</strong> Centre the sticks, move to the corners, move sliders through their range. Check full travel in the channel monitor.</li>
     <li><strong>3. Battery range.</strong> For a 2S Li-ion pack, start with 6.0 V minimum and 8.4 V maximum, low warning around 6.8 V. Verify the reading with a multimeter.</li>
-    <li><strong>4. ADC filter.</strong> Turn it off for Betaflight multirotors; let the flight controller handle filtering.</li>
+    <li><strong>4. ADC filter.</strong> Turn it off for Betaflight multirotors; keep it <strong>on</strong> for ExpressLRS PWM receivers such as the HR7E or HR8E.</li>
     <li><strong>5. Model name.</strong> Create a new model and name it after the aircraft, not “Model 2”.</li>
-    <li><strong>6. Internal RF.</strong> Set CRSF/ELRS and choose a packet rate: 250 Hz default, 500 or 1000 Hz for racing, 50 or 100 Hz for long range.</li>
+    <li><strong>6. Internal RF.</strong> Set External RF Off and Internal RF Mode CRSF for an internal ELRS module (the reverse for an external module). Pick a packet rate: racing 500 Hz+ with Race, everyday 250 Hz+ with Std, fixed wing 100 Hz Full Res, long range lower. Set baud 400K / 921K / 1.87M to match, then reboot.</li>
     <li><strong>7. Telemetry ratio and sensors.</strong> Start around 1:64, run Discover Sensors, confirm LQ, RSSI and battery voltage.</li>
-    <li><strong>8. Failsafe.</strong> Set a custom failsafe with throttle low, or Hold if the flight controller handles it. Test with props off.</li>
+    <li><strong>8. Failsafe and arm switch.</strong> Set a custom failsafe with throttle low, or Hold if the flight controller handles it. Put the ELRS arm switch on AUX1/CH5 (about 1000 disarmed, 2000 armed). Test with props off.</li>
     <li><strong>9. Switch and throttle warnings.</strong> Enable warnings for arm, flight mode and throttle.</li>
     <li><strong>10. Timer and throttle cut.</strong> Add a countdown timer and a dedicated throttle cut switch.</li>
     <li><strong>11. Backlight, haptic, inactivity alarm.</strong> Make the screen readable outdoors and stop the radio draining in a bag.</li>
@@ -52,12 +52,13 @@
 
   <div class="cta">
     <h2>Full walkthrough</h2>
-    <p>The detailed version, with screenshots and explanations, is in <a href="https://radioskyrc.com/blogs/news/edgetx-first-setup-12-settings">EdgeTX first setup: 12 settings to change before you fly</a>.</p>
+    <p>The detailed version, with screenshots and explanations, is in <a href="https://radioskyrc.com/blogs/news/edgetx-first-setup-12-settings">EdgeTX first setup: 12 settings + ELRS first flight</a>.</p>
     <p>Next: <a href="./lq-telemetry.html">LQ telemetry checklist</a> · <a href="./range-check.html">Range check</a></p>
   </div>
   <!-- related-hub-links -->
   <div class="cta">
     <h2>More setup guides</h2>
+    <p><a href="https://radioskyrc.com/blogs/news/updating-elrs-firmware-without-bricking">Updating ELRS firmware without bricking your gear</a></p>
     <p><a href="https://radioskyrc.com/blogs/news/gimbal-mode-change-guide">How to change gimbal mode: Mode 1 to Mode 2 on EdgeTX</a></p>
     <p><a href="https://radioskyrc.com/blogs/news/edgetx-stick-calibration">EdgeTX stick calibration: don't push hard at the limits</a></p>
     <p><a href="https://radioskyrc.com/blogs/news/edgetx-flight-modes-setup">EdgeTX flight modes: set up FM0-FM8, trims and rates</a></p>
